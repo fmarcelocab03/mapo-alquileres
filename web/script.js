@@ -42,6 +42,8 @@
     favoritos: new Set(),
     modo: "dias",
     filtro: null,
+    huespedes: 1,
+    maximo: null,
     drafts: new Map(),
   };
   let timer,
@@ -114,20 +116,19 @@
     animacion();
   });
   animacion();
-  const inicio = performance.now(),
-    reloj = setInterval(
-      () =>
-        $(".loading-track").setAttribute(
-          "aria-valuenow",
-          String(Math.min(100, Math.floor((performance.now() - inicio) / 50))),
-        ),
-      150,
-    );
-  setTimeout(() => {
-    clearInterval(reloj);
+  function terminarPresentacion() {
     splash = false;
     if (sesionLista || !db) ruta();
-  }, 5000);
+    else {
+      $(".loading-label").textContent = "Comprobando tu sesión…";
+      $("#skip-intro").disabled = true;
+    }
+  }
+  const finPresentacion = setTimeout(terminarPresentacion, 5000);
+  $("#skip-intro").onclick = () => {
+    clearTimeout(finPresentacion);
+    terminarPresentacion();
+  };
   const mostrarLoginError = (msg) => {
     $("#login-error").textContent = msg;
     $("#login-error").hidden = !msg;
@@ -337,6 +338,8 @@
       servicios: [],
       favoritos: new Set(),
       filtro: null,
+      huespedes: 1,
+      maximo: null,
       drafts: new Map(),
     });
     window.Estancia?.limpiar();
@@ -392,14 +395,18 @@
     const deps = app.deps.filter(
       (d) =>
         (app.modo === "dias" ? d.tarifa_dia : d.tarifa_mes) != null &&
-        (!app.filtro || app.filtro.has(d.id)),
+        (!app.filtro || app.filtro.has(d.id)) &&
+        Number(d.capacidad) >= app.huespedes &&
+        (app.maximo === null ||
+          Number(app.modo === "dias" ? d.tarifa_dia : d.tarifa_mes) <=
+            app.maximo),
     );
     $("#property-grid").innerHTML =
       deps
         .map((d) => {
           const f = galeria(d)[0],
             p = app.modo === "dias" ? d.tarifa_dia : d.tarifa_mes;
-          return `<article class="property-card"><div class="property-photo">${f ? `<img src="${esc(f.src)}" alt="${esc(f.descripcion)}">` : `<div class="no-photo">${icon("building")}</div>`}<span class="photo-badge">${etiquetaModo(app.modo)}</span><button type="button" class="favorite-button" data-favorite="${esc(d.id)}" aria-label="Guardar o quitar ${esc(d.nombre)} de favoritos" aria-pressed="${app.favoritos.has(d.id)}">${icon("heart")}</button></div><div class="property-info"><h3>${esc(d.nombre)}</h3><p class="property-location">${icon("pin")}${esc(d.edificios?.nombre || "Edificio Marcelo")} · Huancayo</p><div class="property-features"><span>${icon("user")}${esc(d.capacidad)} huéspedes</span></div><div class="property-bottom"><span class="rate-note">${soles(p)} / ${app.modo === "dias" ? "noche" : "mes"}</span><button class="text-button" data-property="${esc(d.id)}">Ver departamento</button></div></div></article>`;
+          return `<article class="property-card"><div class="property-photo">${f ? `<img src="${esc(f.src)}" alt="${esc(f.descripcion)}">${f.referencia ? '<span class="reference-tag">Imagen referencial</span>' : ""}` : `<div class="no-photo">${icon("building")}</div>`}<span class="photo-badge">${etiquetaModo(app.modo)}</span><button type="button" class="favorite-button" data-favorite="${esc(d.id)}" aria-label="Guardar o quitar ${esc(d.nombre)} de favoritos" aria-pressed="${app.favoritos.has(d.id)}">${icon("heart")}</button></div><div class="property-info"><h3>${esc(d.nombre)}</h3><p class="property-location">${icon("pin")}${esc(d.edificios?.nombre || "Edificio Marcelo")} · Huancayo</p><div class="property-features"><span>${icon("user")}${esc(d.capacidad)} huéspedes</span></div><div class="property-bottom"><span class="rate-note">${soles(p)} / ${app.modo === "dias" ? "noche" : "mes"}</span><button class="text-button" data-property="${esc(d.id)}">Ver departamento</button></div></div></article>`;
         })
         .join("") ||
       '<p class="stay-empty">No hay departamentos publicados para esta búsqueda.</p>';
@@ -419,15 +426,13 @@
       );
     else
       await ok(
-        db
-          .from("favoritos")
-          .upsert(
-            { usuario_id: uid, departamento_id: id },
-            {
-              onConflict: "usuario_id,departamento_id",
-              ignoreDuplicates: true,
-            },
-          ),
+        db.from("favoritos").upsert(
+          { usuario_id: uid, departamento_id: id },
+          {
+            onConflict: "usuario_id,departamento_id",
+            ignoreDuplicates: true,
+          },
+        ),
       );
     if (app.user?.id !== uid) return;
     if (quitar) app.favoritos.delete(id);
@@ -443,6 +448,11 @@
   function modo(m) {
     app.modo = m;
     app.filtro = null;
+    app.maximo = null;
+    $("#search-budget").value = "";
+    $("#budget-label").textContent =
+      m === "dias" ? "Máximo por noche (S/)" : "Máximo por mes (S/)";
+    app.huespedes = Number($("#search-guests").value) || 1;
     busqueda++;
     $$("[data-mode]").forEach((b) => {
       const on = (b.dataset.mode === "monthly" ? "mensual" : "dias") === m;
@@ -467,6 +477,7 @@
   );
   $("#reset-search").onclick = () => {
     $("#search-form").reset();
+    $("#departure").min = hoy();
     modo(app.modo);
   };
   $("#arrival").min = hoy();
@@ -481,7 +492,22 @@
         app.modo === "mensual"
           ? sumarMeses(ini, +$("#months").value)
           : $("#departure").value;
+    const boton = ev.submitter || $("#search-form button[type=submit]");
+    boton.disabled = true;
+    $("#search-summary").textContent = "Buscando departamentos…";
     try {
+      app.huespedes = Number($("#search-guests").value);
+      app.maximo =
+        $("#search-budget").value === ""
+          ? null
+          : Number($("#search-budget").value);
+      if (
+        !Number.isInteger(app.huespedes) ||
+        app.huespedes < 1 ||
+        (app.maximo !== null &&
+          (!Number.isFinite(app.maximo) || app.maximo < 0))
+      )
+        throw Error("Revisa los huéspedes y el presupuesto.");
       if (!ini && !fin) {
         app.filtro = null;
       } else {
@@ -491,21 +517,34 @@
           p_entrada: ini,
           p_salida: fin,
           p_modalidad: app.modo,
-          p_huespedes: 1,
+          p_huespedes: app.huespedes,
         });
         if (n !== busqueda) return;
         app.filtro = new Set(datos.map((x) => x.departamento_id));
       }
       $("#search-error").hidden = true;
+      const encontrados = cards();
       $("#search-summary").textContent =
-        cards() +
-        " departamentos · " +
+        encontrados +
+        (encontrados === 1 ? " departamento · " : " departamentos · ") +
         etiquetaModo(app.modo) +
+        " · " +
+        app.huespedes +
+        (app.huespedes === 1 ? " huésped" : " huéspedes") +
+        (app.maximo === null
+          ? ""
+          : " · hasta " +
+            soles(app.maximo) +
+            (app.modo === "dias" ? " / noche" : " / mes")) +
         (ini ? " · " + fecha(ini) + " al " + fecha(fin) : "");
       $("#departamentos").scrollIntoView({ block: "start" });
     } catch (e) {
       $("#search-error").hidden = false;
       $("#search-error").textContent = human(e);
+      $("#search-summary").textContent =
+        "No se pudo completar la búsqueda. Revisa los datos e inténtalo de nuevo.";
+    } finally {
+      boton.disabled = false;
     }
   };
   function ir(path) {

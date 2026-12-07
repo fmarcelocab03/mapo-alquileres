@@ -14,9 +14,16 @@
     <link rel="stylesheet" href="panel.css" />
     <script defer src="panel.js"></script>
     <link rel="stylesheet" href="contenido-admin.css" />
+    <link rel="stylesheet" href="ux.css" />
     <script defer src="contenido-admin.js"></script>
   </head>
   <body>
+    <a
+      class="skip-link"
+      href="#admin"
+      onclick="document.getElementById('admin').focus()"
+      >Saltar al contenido</a
+    >
     <svg
       class="svg-library"
       xmlns="http://www.w3.org/2000/svg"
@@ -214,7 +221,7 @@
           <div id="misFav"></div>
         </details>
       </section>
-      <section id="admin" hidden>
+      <section id="admin" tabindex="-1" hidden>
         <nav id="admin-nav" aria-label="Secciones de administración">
           <span>MI ESPACIO</span
           ><button data-tab="panorama" type="button">Resumen</button

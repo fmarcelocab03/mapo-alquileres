@@ -1,6 +1,10 @@
 # MAPO · Portal completo y administración
 
-Entrega del 14 de noviembre de 2026. Incluye las pantallas del diseño hasta la 13, la galería del edificio, el detalle de cada reserva y el tablero administrativo. Esta entrega es código listo para instalar en tu proyecto existente: **no ha modificado tu Supabase ni publicado tu GitHub Pages**.
+Actualización UX del 30 de noviembre de 2026, sobre la entrega completa del 14 de noviembre. Incluye las pantallas del diseño hasta la 13, la galería del edificio, el detalle de cada reserva y el tablero administrativo. Esta entrega es código listo para instalar en tu proyecto existente: **no ha modificado tu Supabase ni publicado tu GitHub Pages**.
+
+## Novedades de esta actualización UX
+
+Se añadieron filtros de huéspedes y presupuesto en Inicio, validación junto al campo, pasos de la solicitud, presentación omitible y ajustes de lectura y teclado. Perfil, favoritos, reservas, galería y dashboard ya existían y se conservan. No hay migración nueva: si las siete ya están instaladas, actualiza la web y publica sin repetir cambios en la base. Los documentos de teoría, práctica y manual están en `docs/`; el detalle está en `docs/ACTUALIZACION_UX.md`.
 
 ## 1. Actualiza tu proyecto conservando la conexión
 
@@ -14,7 +18,7 @@ C:\Users\FERNANDO\Downloads\MAPO_Supabase_para_GitHub\mapo-alquileres
 
 El actualizador respalda la web anterior en tu PC, instala la web nueva, las migraciones 6 y 7, sus pruebas y esta guía. **Conserva tu `web/config.js`, la vinculación con Supabase, tu historial Git y los datos de la base.** La ventana muestra dónde quedó el respaldo. Vuelve a abrir en VS Code la carpeta **original**.
 
-Si prefieres hacerlo a mano, copia `web` manteniendo tu `config.js`; añade las migraciones `20261104000100_perfil_y_solicitudes.sql` y `20261114000100_portal_y_galeria.sql`, las pruebas 03 y 04, la plantilla `operacion/03_habilitar_gestor_roles.sql` y la documentación. No sustituyas las migraciones antiguas por archivos renombrados. La entrega conserva sus seis SQL anteriores sin cambios.
+Si prefieres hacerlo a mano, copia `web` manteniendo tu `config.js`; añade las migraciones `20261104000100_perfil_y_solicitudes.sql` y `20261114000100_portal_y_galeria.sql`, las pruebas 03 y 04, la plantilla `operacion/03_habilitar_gestor_roles.sql` y la documentación. No sustituyas las migraciones antiguas por archivos renombrados. Esta actualización conserva los siete SQL del avance anterior sin cambios.
 
 La plantilla del ZIP no contiene tu clave. Para una instalación nueva, completa `web/config.js` con la misma Project URL y clave **publicable** de tu proyecto. Nunca coloques una clave secreta, `service_role` o contraseña de la base en la web.
 

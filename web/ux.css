@@ -1,0 +1,202 @@
+/* Ajustes UX compartidos. No modifica reglas de negocio ni permisos. */
+:root {
+  --primary: #006f85;
+  --primary-hover: #00586a;
+  --muted: #52656e;
+}
+.skip-link {
+  position: fixed;
+  z-index: 10000;
+  top: 8px;
+  left: 12px;
+  transform: translateY(-160%);
+  padding: 12px 18px;
+  background: #fff;
+  color: #064e62;
+  border: 2px solid #064e62;
+  border-radius: 8px;
+  font-size: 16px;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+:focus-visible {
+  outline: 3px solid #00586a;
+  outline-offset: 4px;
+}
+button,
+.button,
+.nav-item,
+.gallery-nav button,
+.avatar-change,
+.stay-segment button,
+.segment,
+.filter-tabs button {
+  min-height: 44px;
+}
+.icon-button,
+.favorite-button,
+.gallery-nav button,
+.avatar-change {
+  min-width: 44px;
+  min-height: 44px;
+}
+.button.primary,
+.segment.active,
+.stay-segment button[aria-pressed="true"],
+.filter-tabs button[aria-pressed="true"] {
+  background: #006f85;
+  color: #fff;
+}
+.button.primary:hover {
+  background: #00586a;
+}
+.button,
+.text-button,
+.segment,
+.stay-segment button,
+.filter-tabs button,
+.profile-link,
+.search-field label,
+.stay-form label {
+  font-size: 0.94rem;
+}
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  font-size: 1rem;
+}
+.stay-copy p,
+.muted,
+.information-grid p,
+.faq-list details p,
+.policy-card p,
+.experience-wrap .section-intro,
+.booking-wrap .page-title p {
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.rate-note,
+.property-features span,
+.property-location,
+.summary-row,
+.reservation-dates,
+.feedback,
+.field-error,
+.profile-data,
+.guest-charge small {
+  font-size: 0.94rem;
+}
+.nav-item {
+  font-size: 0.875rem;
+}
+.ux-help {
+  color: #52656e;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 12px 0 0;
+}
+.ux-field-error {
+  display: block;
+  color: #9e1930;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  margin: 6px 0 0;
+}
+.ux-field-error[hidden] {
+  display: none;
+}
+[aria-invalid="true"] {
+  border: 2px solid #9e1930 !important;
+}
+.search-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+.search-control {
+  min-height: 48px;
+}
+.search-button {
+  min-height: 48px;
+  align-self: end;
+  grid-column: 1/-1;
+}
+.ux-steps {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 24px;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.ux-steps li {
+  color: #52656e;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  padding: 12px 0;
+  border-bottom: 2px solid #d6e3e7;
+}
+.ux-steps li[aria-current="step"] {
+  color: #00586a;
+  border-color: #006f85;
+  font-weight: 700;
+}
+.ux-steps span {
+  min-width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #e2f2f4;
+  display: grid;
+  place-items: center;
+}
+.ux-steps li[aria-current="step"] span {
+  background: #006f85;
+  color: #fff;
+}
+.splash-content #skip-intro {
+  margin-top: 18px;
+  background: #fff;
+  color: #00586a;
+}
+.search-panel:focus,
+#stay-main:focus,
+#admin:focus {
+  outline: none;
+}
+@media (max-width: 600px) {
+  .search-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .location-field {
+    grid-column: 1/-1;
+  }
+  .ux-steps {
+    gap: 8px;
+  }
+  .ux-steps li {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 8px 0;
+  }
+  .property-bottom {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .property-bottom .text-button {
+    white-space: normal;
+  }
+  .rate-note {
+    font-size: 1rem;
+  }
+}
+@media print {
+  .skip-link,
+  .ux-steps {
+    display: none !important;
+  }
+}

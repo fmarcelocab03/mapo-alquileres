@@ -1,6 +1,6 @@
 # MAPO · Edificio Marcelo
 
-Portal de huéspedes y administración de alquileres en Huancayo. La entrega completa incluye las pantallas hasta la 13, favoritos, reservas con detalle y saldo propio, perfil editable, galería del edificio y tablero administrativo. **Para actualizar tu proyecto existente y usarlo desde la laptop, comienza por [GUIA_ENTREGA.md](GUIA_ENTREGA.md).** La migración nueva es la número 7; las seis anteriores se conservan sin cambios.
+Portal de huéspedes y administración de alquileres en Huancayo. La entrega completa incluye las pantallas hasta la 13, favoritos, reservas con detalle y saldo propio, perfil editable, galería del edificio y tablero administrativo. **Para actualizar tu proyecto existente y usarlo desde la laptop, comienza por [GUIA_ENTREGA.md](GUIA_ENTREGA.md).** La versión del 30 de noviembre incorpora mejoras de UX y documentación. No añade migraciones: conserva las siete del avance anterior. Consulta [ACTUALIZACION_UX.md](docs/ACTUALIZACION_UX.md) para ver qué existía y qué se añadió.
 
 ## Guía de la primera instalación
 

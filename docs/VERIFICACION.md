@@ -1,4 +1,8 @@
-# Verificación de la entrega · 14 de noviembre de 2026
+# Verificación de MAPO
+
+La actualización UX del 30 de noviembre de 2026 se detalla en [ACTUALIZACION_UX.md](ACTUALIZACION_UX.md). Las comprobaciones siguientes corresponden al avance base del 14 de noviembre; no se presentan como una nueva ejecución contra Supabase remoto.
+
+## Verificación del avance base · 14 de noviembre de 2026
 
 ## Ejecutado
 

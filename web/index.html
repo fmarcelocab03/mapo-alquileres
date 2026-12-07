@@ -15,15 +15,20 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="estancia.css" />
     <link rel="stylesheet" href="experiencia.css" />
+    <link rel="stylesheet" href="ux.css" />
     <script defer src="vendor/supabase.js"></script>
     <script defer src="config.js"></script>
     <script defer src="conexion.js"></script>
     <script defer src="contenido.js"></script>
+    <script defer src="ux.js"></script>
     <script defer src="script.js"></script>
     <script defer src="estancia.js"></script>
     <script defer src="experiencia.js"></script>
   </head>
   <body class="view-splash">
+    <a class="skip-link" href="#home-content" data-skip-main
+      >Saltar al contenido</a
+    >
     <!-- Iconos vectoriales locales. No se necesitan bibliotecas ni conexión a Internet. -->
     <svg
       class="svg-library"
@@ -143,19 +148,13 @@
         <h1 id="splash-title">
           Más que un espacio,<br /><span>un lugar para sentirte en casa.</span>
         </h1>
-        <div
-          class="loading-track"
-          role="progressbar"
-          aria-label="Cargando MAPO"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="0"
-        >
+        <div class="loading-track" aria-hidden="true">
           <div class="loading-fill"></div>
         </div>
-        <p class="loading-label" role="status">
-          Preparando tu próximo espacio…
-        </p>
+        <p class="loading-label" role="status">Bienvenido a MAPO.</p>
+        <button id="skip-intro" type="button" class="button secondary">
+          Omitir presentación
+        </button>
       </div>
       <div class="splash-footer">
         <p class="splash-location">
@@ -439,11 +438,48 @@
                   </select>
                 </div>
               </div>
+              <div class="search-field">
+                <label for="search-guests">Huéspedes</label>
+                <div class="search-control">
+                  <input
+                    id="search-guests"
+                    name="huespedes"
+                    type="number"
+                    min="1"
+                    max="100"
+                    step="1"
+                    value="1"
+                    required
+                    inputmode="numeric"
+                  />
+                </div>
+              </div>
+              <div class="search-field">
+                <label for="search-budget" id="budget-label"
+                  >Máximo por noche (S/)</label
+                >
+                <div class="search-control">
+                  <input
+                    id="search-budget"
+                    name="presupuesto"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    inputmode="decimal"
+                    placeholder="Sin límite"
+                    aria-describedby="budget-help"
+                  />
+                </div>
+              </div>
               <button type="submit" class="button primary search-button">
                 <svg class="icon"><use href="#i-search" /></svg
                 ><span>Buscar</span>
               </button>
             </div>
+            <p id="budget-help" class="ux-help">
+              El presupuesto filtra la tarifa publicada por noche o mes, no el
+              total de la estancia.
+            </p>
             <p id="search-error" class="field-error" role="alert" hidden></p>
           </form>
           <section

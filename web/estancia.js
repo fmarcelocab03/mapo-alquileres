@@ -53,7 +53,7 @@
         entrada: $("#arrival").value,
         salida: $("#departure").value,
         meses: +$("#months").value || 1,
-        huespedes: 1,
+        huespedes: Math.min(app.huespedes || 1, d.capacidad),
         nombre: app.perfil.nombre,
         celular: app.perfil.telefono || "",
         mensaje: "",
@@ -123,7 +123,7 @@
         .filter((s) => s.departamento_id === d.id && s.servicios)
         .map((s) => s.servicios.nombre);
     top.innerHTML = `<button class="icon-button stay-heart" data-favorite="${d.id}" aria-label="Guardar o quitar de favoritos" aria-pressed="${app.favoritos.has(d.id)}">${icon("heart")}</button>`;
-    main.innerHTML = `<div class="stay-layout"><div class="stay-story">${galHTML(d)}<div class="stay-copy"><div class="kicker">ESTANCIAS MAPO</div><h1>${esc(d.nombre)}</h1><p class="place">${icon("pin")} ${esc(d.edificios?.nombre || "Edificio Marcelo")} · Huancayo</p><div class="mobile-modalidad">${segmento(d, v)}</div><hr><h2>Sobre este espacio</h2><p>${esc(d.descripcion || "Departamento en el Edificio Marcelo, Huancayo.")}</p>
+    main.innerHTML = `${window.UXMAPO.pasos(1)}<div class="stay-layout"><div class="stay-story">${galHTML(d)}<div class="stay-copy"><div class="kicker">ESTANCIAS MAPO</div><h1>${esc(d.nombre)}</h1><p class="place">${icon("pin")} ${esc(d.edificios?.nombre || "Edificio Marcelo")} · Huancayo</p><div class="mobile-modalidad">${segmento(d, v)}</div><hr><h2>Sobre este espacio</h2><p>${esc(d.descripcion || "Departamento en el Edificio Marcelo, Huancayo.")}</p>
       <div class="facts"><span>${icon("user")}${d.capacidad} huéspedes</span>${d.dormitorios != null ? `<span>${icon("bed")}${d.dormitorios} ${d.dormitorios === 1 ? "dormitorio" : "dormitorios"}</span>` : ""}</div><h2>Servicios</h2><div class="service-grid">${lista.length ? lista.map((n) => `<span>${icon(/wi.fi/i.test(n) ? "wifi" : "check")}${esc(n)}</span>`).join("") : "<p>MAPO aún no ha publicado servicios para esta ficha.</p>"}</div></div></div>
       <aside class="stay-box"><span class="kicker">TU ESTANCIA</span><h2>Consulta disponibilidad</h2><p class="muted">Elige la modalidad, las fechas y el número de huéspedes.</p><form id="estancia-form" class="stay-form">${fechasHTML(d, v)}<p class="price-line">${soles(tarifa(d, v.modo))}<small> / ${v.modo === "dias" ? "noche" : "mes"}</small></p><button class="button primary">Continuar ${icon("arrow")}</button><p class="feedback" role="status"></p></form></aside></div>`;
     if (
@@ -158,7 +158,7 @@
       return;
     }
     const foto = galeria(d)[0];
-    main.innerHTML = `<div class="booking-wrap"><header class="page-title"><span class="kicker">SOLICITUD DE ESTANCIA</span><h1>Reserva tu espacio</h1><p>Revisa la modalidad, tus fechas y los datos de contacto.</p></header>
+    main.innerHTML = `${window.UXMAPO.pasos(2)}<div class="booking-wrap"><header class="page-title"><span class="kicker">SOLICITUD DE ESTANCIA</span><h1>Reserva tu espacio</h1><p>Revisa la modalidad, tus fechas y los datos de contacto.</p></header>
       <form id="estancia-form" class="booking-grid stay-form"><div class="booking-sheet"><div class="unit-mini">${foto ? `<img src="${esc(foto.src)}" alt="${esc(foto.descripcion)}">` : ""}<div><small>EDIFICIO MARCELO</small><h2>${esc(d.nombre)}</h2><p>Huancayo</p></div></div>
       <h2>Modalidad y fechas</h2>${fechasHTML(d, v)}<h2>Datos de contacto</h2><label>Nombre completo<input name="nombre" autocomplete="name" maxlength="150" value="${esc(v.nombre)}" required></label><label>Celular<input name="celular" type="tel" autocomplete="tel" maxlength="24" value="${esc(v.celular)}" placeholder="9 dígitos o código internacional" required></label><label>Mensaje opcional<textarea name="mensaje" rows="3" maxlength="600" placeholder="Algo que debamos saber sobre tu llegada">${esc(v.mensaje)}</textarea></label></div>
       <aside class="stay-box"><span class="kicker">TU SOLICITUD</span><h2>Resumen</h2><div id="resumen">${resumen(d, v)}</div><p class="muted">MAPO confirmará la disponibilidad. Enviar esta solicitud no realiza ningún cobro.</p><p class="muted">Revisa las <button type="button" class="text-button" data-dialog="terms">condiciones de tu estancia</button> antes de enviar.</p><button class="button primary">Enviar solicitud ${icon("arrow")}</button><p class="feedback" role="status"></p></aside></form></div>`;
